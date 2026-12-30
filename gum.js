@@ -65,9 +65,12 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       drops.push({ x: x + Math.cos(a) * r, y: y + Math.sin(a) * r, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, r: 1.5 + Math.random() * r * 0.09, age: 0 })
     }
   }
+  const arabic = document.documentElement.lang === 'ar'
+  const cheer = (hundred, fifty, twenty) => (popped >= 100 ? hundred : popped >= 50 ? fifty : popped >= 20 ? twenty : '')
   function count() {
     popped++
-    hint.textContent = popped === 1 ? '1 popped' : `${popped} popped${popped >= 100 ? '. Gum legend!' : popped >= 50 ? '. Sticky fingers!' : popped >= 20 ? '. Nice!' : ''}`
+    hint.textContent = arabic ? (popped === 1 ? 'طقّيت وحدة' : `طقّيت ${popped.toLocaleString('ar-JO-u-nu-arab')}${cheer('. أسطورة العلكة!', '. يا وحش!', '. يا سلام!')}`)
+      : popped === 1 ? '1 popped' : `${popped} popped${cheer('. Gum legend!', '. Sticky fingers!', '. Nice!')}`
   }
   function drawBubbles(dt) {
     const box = hero.getBoundingClientRect(), px = pointer.x - box.left, py = pointer.y - box.top

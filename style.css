@@ -1,5 +1,8 @@
 @font-face{font-family:"Space Grotesk";font-weight:400;font-display:swap;src:url(fonts/SpaceGrotesk-Regular.ttf)}
 @font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(fonts/SpaceGrotesk-Bold.ttf)}
+/* Alexandria and Marhey carry the Arabic; Latin letters stay in Space Grotesk. */
+@font-face{font-family:Alexandria;font-weight:100 900;font-display:swap;src:url(fonts/Alexandria.ttf);unicode-range:U+600-6FF,U+750-77F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Marhey;font-weight:300 700;font-display:swap;src:url(fonts/Marhey.ttf);unicode-range:U+600-6FF,U+750-77F,U+FB50-FDFF,U+FE70-FEFC}
 :root{color-scheme:dark;--ground:#0e0c12;--panel:#17141d;--line:#2b2733;--ink:#f4f1ea;--soft:#a8a2b3;--pink:#ff5c93;--dark:#14121c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
@@ -15,9 +18,9 @@ mark{background:var(--pink);color:var(--dark);padding:0 .12em;border-radius:.08e
 .band{padding:clamp(64px,9vw,128px) max(4vw,20px)}
 .in{max-width:1160px;margin:auto}
 .top{position:fixed;inset:12px max(12px,2vw) auto;z-index:5}
-.top .in{display:flex;align-items:center;gap:8px;height:52px;padding:0 8px 0 16px;border:1px solid var(--line);border-radius:16px;background:rgb(14 12 18/.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.top .in{display:flex;align-items:center;gap:8px;height:52px;padding:0;padding-inline:16px 8px;border:1px solid var(--line);border-radius:16px;background:rgb(14 12 18/.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .top img{width:132px;height:auto}
-.top nav{display:flex;gap:4px;margin-left:auto}
+.top nav{display:flex;align-items:center;gap:4px;margin-inline-start:auto}
 .top nav a{color:var(--soft);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:10px}
 .top nav a:hover{color:var(--ink);background:var(--panel)}
 .btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
@@ -81,7 +84,7 @@ figure{margin:0}
 .app-page .scenes :is(img,video),.widgets img{transition:transform .4s cubic-bezier(.3,2,.5,1)}.app-page .scenes figure:hover :is(img,video),.widgets figure:hover img{transform:translateY(-8px) rotate(-1deg)}
 .widgets{columns:3;column-gap:16px;margin-top:48px}
 .widgets figure{break-inside:avoid;margin-bottom:16px;padding:18px;border:1px solid var(--line);border-radius:24px;background:var(--panel)}
-.widgets img{width:100%;height:auto;border-radius:16px}.widgets figure:has([src*=lanterns]) img{width:62%;margin:auto}
+.widgets img{width:100%;height:auto;border-radius:16px}.widgets figure:has([src*=lanterns],[src*=dates]) img{width:62%;margin:auto}
 .widgets b{display:block;color:var(--ink);font-size:17px;line-height:1.4}.widgets figcaption{margin-top:14px;line-height:1.5}
 video{display:block;width:100%;height:auto}
 .scenes video{aspect-ratio:9/20;object-fit:cover;border-radius:18px;border:1px solid var(--line);background:#000}
@@ -97,8 +100,18 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 26px}footer a{color:var(--soft)}
 .text h1{font-size:clamp(38px,6vw,56px)}.text h2{font-size:24px;letter-spacing:-.02em;line-height:1.2;margin:40px 0 10px}
 .text p+p{margin-top:12px}.text .when{margin-top:16px;font:14px/1.5 ui-monospace,Menlo,monospace}
 .text code{font-size:.92em}
+/* Arabic letters join, so no letter spacing; they stand taller, so more room between lines. */
+[lang=ar] body{font-family:"Space Grotesk",Alexandria,ui-sans-serif,system-ui,sans-serif;line-height:1.8}
+[lang=ar] :is(h1,h2,h3){font-family:"Space Grotesk",Marhey,Alexandria,sans-serif;letter-spacing:0;line-height:1.35}
+[lang=ar] mark{padding-block:.02em .2em}[lang=ar] :is(h1,h2):has(mark){line-height:1.5}
+[lang=ar] h1{font-size:clamp(40px,6.4vw,74px)}[lang=ar] h2{font-size:clamp(30px,4vw,48px)}[lang=ar] h3{font-size:21px}
+[lang=ar] .app h3{font-size:clamp(30px,3.4vw,42px)}
+[lang=ar] .text h1{font-size:clamp(34px,5.4vw,50px)}[lang=ar] .text h2{font-family:"Space Grotesk",Alexandria,sans-serif;font-size:22px;line-height:1.5}
+[lang=ar] :is(.label,.chip,.hint,.when){font-family:"Space Grotesk",Alexandria,sans-serif;line-height:1.4}
+[lang=ar] :is(.features b,.features span,.island figcaption,.widgets figcaption,.hero p:not(.label,.hint)){line-height:1.7}
+.app-page #arabic figure img{border-radius:20px}
 @media(max-width:820px){
-.top nav a:not(.btn){display:none}
+.top nav a:not(.btn,.lang){display:none}
 .hero .in{grid-template-columns:1fr}.hero .mascot{width:190px;justify-self:start;order:-1}.bit{width:calc(var(--size)*.6);height:calc(var(--size)*.6);margin:calc(var(--size)*-.3) 0 0 calc(var(--size)*-.3)}.bit.wide{display:none}
 .app{grid-template-columns:1fr}.features{grid-template-columns:1fr;gap:20px}.phones{grid-template-columns:repeat(3,minmax(0,1fr));height:50vw}.phones img:nth-child(1),.phones img:nth-child(5){display:none}.three{grid-template-columns:1fr}.island{grid-template-columns:1fr 1fr}.widgets{columns:2}.app-page .scenes figure:nth-child(n+9){display:none}.faq{grid-template-columns:1fr}.faq dl{grid-template-columns:1fr;gap:26px}
 .scenes{grid-template-columns:1fr 1fr}.hint{display:none}
