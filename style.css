@@ -25,6 +25,7 @@ mark{background:var(--pink);color:var(--dark);padding:0 .12em;border-radius:.08e
 .top nav a:hover{color:var(--ink);background:var(--panel)}
 .btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .btn:hover{border-color:var(--soft)}
+.btn svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .btn.main{background:var(--pink);border-color:var(--pink);color:var(--dark)}.btn.main:hover{background:#ff79a7}
 .top .btn{height:36px;padding:0 14px;border-radius:10px;background:var(--ink);border-color:var(--ink);color:var(--dark)}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
